@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>رحمة ونور | صدقة جارية عن روح المرحوم محمد بدوي مجيد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400&family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <div class="nav-container">
+      <a href="#top" class="brand">
+        <div class="brand-icon">۞</div>
+        <div class="brand-text">
+          <h1>رحمة ونور</h1>
+          <span>صدقة جارية عن روح المرحوم محمد بدوي مجيد</span>
+        </div>
+      </a>
+      <nav>
+        <a href="#quran" class="active">المصحف الشريف</a>
+        <a href="#duas">أدعية للمرحوم</a>
+        <a href="#videos">تلاوات مرئية</a>
+        <a href="#sadaqah">الصدقة الجارية</a>
+      </nav>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <div id="top" class="container">
+    <div class="hero">
+      <div class="bismillah">﴿ بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ ﴾</div>
+      <div class="hero-badge">صدقة جارية لوجه الله تعالى</div>
+      <h2>اللهم ارحم عبدك محمد بدوي مجيد</h2>
+      <p>
+        اللهم اغفر له وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد، ونقِّه من الذنوب والخطايا كما يُنقّى الثوب الأبيض من الدنس، واجعل هذا القرآن نورًا له في قبره وشفيعًا له يوم يلقاك.
+      </p>
+      <div class="hero-actions">
+        <a href="#quran" class="btn btn-gold">📖 ابدأ القراءة والاستماع</a>
+        <a href="#duas" class="btn btn-outline">🤲 ادعُ له الآن</a>
+      </div>
+    </div>
+
+    <!-- Quran Section -->
+    <section id="quran">
+      <div class="section-header">
+        <h3>۞ المصحف الشريف كاملاً ۞</h3>
+        <p>114 سورة كاملة مع التلاوة المتسلسلة آيةً بعد آية بصوت نخبة من كبار القراء</p>
+      </div>
+
+      <div class="quran-wrapper">
+        <!-- Surah List Sidebar -->
+        <aside class="surah-sidebar">
+          <input type="text" id="surahSearch" class="search-box" placeholder="ابحث باسم السورة أو رقمها..." />
+          <div id="surahList" class="surah-list">
+            <div class="loading-spinner">جاري تحميل فهرس السور...</div>
+          </div>
+        </aside>
+
+        <!-- Mushaf Reader & Controls -->
+        <main class="mushaf-panel">
+          <div class="mushaf-controls">
+            <div class="reciter-group">
+              <label for="reciterSelect">اختر القارئ:</label>
+              <select id="reciterSelect" class="gold-select">
+                <option value="ar.alafasy">مشاري بن راشد العفاسي</option>
+                <option value="ar.husary">محمود خليل الحصري (المرتل)</option>
+                <option value="ar.husarymujawwad">محمود خليل الحصري (المجود)</option>
+                <option value="ar.minshawi">محمد صديق المنشاوي (المرتل)</option>
+                <option value="ar.minshawimujawwad">محمد صديق المنشاوي (المجود)</option>
+                <option value="ar.abdulbasitmurattal">عبد الباسط عبد الصمد (المرتل)</option>
+                <option value="ar.abdulsamad">عبد الباسط عبد الصمد (المجود)</option>
+                <option value="ar.mahermuaiqly">ماهر المعيقلي</option>
+                <option value="ar.abdurrahmaansudais">عبد الرحمن السديس</option>
+                <option value="ar.saoodshuraym">سعود الشريم</option>
+                <option value="ar.hudhaify">علي بن عبد الرحمن الحذيفي</option>
+                <option value="ar.shaatree">أبو بكر الشاطري</option>
+                <option value="ar.ahmedajamy">أحمد بن علي العجمي</option>
+                <option value="ar.muhammadjibreel">محمد جبريل</option>
+                <option value="ar.muhammadayyoub">محمد أيوب</option>
+                <option value="ar.haniarrifai">هاني الرفاعي</option>
+                <option value="ar.abdullahbasfar">عبد الله بصفر</option>
+                <option value="ar.ibrahimakhbar">إبراهيم الأخضر</option>
+              </select>
+            </div>
+
+            <div class="reciter-group">
+              <button id="playFullSurahBtn" class="btn btn-gold">▶ تشغيل السورة كاملة</button>
+            </div>
+          </div>
+
+          <div class="surah-banner">
+            <h4 id="currentSurahName">سورة الفاتحة</h4>
+            <span id="currentSurahDetails" class="surah-meta">مكية • 7 آيات</span>
+          </div>
+
+          <div id="bismillahHeader" class="surah-bismillah" style="display: none;">
+            بِسْمِ اللَّهِ الرَّحْمَٰنِ الرَّحِيمِ
+          </div>
+
+          <div id="ayahsContainer" class="ayahs-container">
+            <div class="loading-spinner">جاري تحميل آيات السورة الكريمة...</div>
+          </div>
+        </main>
+      </div>
+    </section>
+
+    <!-- Duas Section -->
+    <section id="duas">
+      <div class="section-header">
+        <h3>۞ أدعية مخصصة للمرحوم محمد بدوي مجيد ۞</h3>
+        <p>لعلّ دعوة صادقة من قلبك تكون سببًا في رفع درجاته ومغفرة ذنوبه</p>
+      </div>
+
+      <div class="cards-grid" id="duasGrid">
+        <div class="card">
+          <div class="dua-text">
+            «اللهم اغفر لجدي <strong>محمد بدوي مجيد</strong> وارحمه، وعافه واعفُ عنه، وأكرم نزله، ووسع مدخله، واغسله بالماء والثلج والبرد، ونقِّه من الخطايا كما نقّيت الثوب الأبيض من الدنس.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء مأثور للميت</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dua-text">
+            «اللهم إن عبدك <strong>محمد بدوي مجيد</strong> في ذمتك وحبل جوارك، فقِهِ من فتنة القبر وعذاب النار، وأنت أهل الوفاء والحق، فاغفر له وارحمه إنك أنت الغفور الرحيم.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء عند القبر</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dua-text">
+            «اللهم اجعل قبر <strong>محمد بدوي مجيد</strong> روضةً من رياض الجنة، ولا تجعله حفرةً من حفر النار، اللهم أفسح له في قبره مدّ بصره، وافرش قبره من فراش الجنة.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء سعة القبر</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dua-text">
+            «اللهم آنس وحدته، وآنس وحشته، وآنس غربته، اللهم أنزله منزلاً مباركاً وأنت خير المنزلين، اللهم أنزله منازل الصديقين والشهداء والصالحين وحسن أولئك رفيقاً.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء الأنس والرحمة</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dua-text">
+            «اللهم إن كان <strong>محمد بدوي مجيد</strong> محسناً فزد في حسناته، وإن كان مسيئاً فتجاوز عن سيئاته، اللهم لا تحرمنا أجره ولا تفتنّا بعده واغفر لنا وله.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء المغفرة</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="dua-text">
+            «اللهم يمّن كتابه، ويسّر حسابه، وثقّل بالحسنات ميزانه، وثبّت على الصراط أقدامه، وأسكنه في أعلى الجنات بجوار حبيبك ومصطفاك ﷺ.»
+          </div>
+          <div class="card-footer">
+            <span>دعاء الفوز بالجنة</span>
+            <button class="copy-btn" onclick="copyText(this)">نسخ الدعاء</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Interactive Tasbih -->
+      <div class="tasbih-box">
+        <h4 style="color: var(--gold-primary); font-family: 'Amiri', serif; font-size: 1.7rem;">
+          السبحة الإلكترونية (ثوابها مهداة لروح محمد بدوي مجيد)
+        </h4>
+        <p style="color: var(--text-muted); font-size: 0.92rem; margin-bottom: 1rem;">
+          اختر الذكر واضغط للتسبيح؛ يُحفظ عدادك تلقائيًا في متصفحك
+        </p>
+
+        <div class="tasbih-phrases" id="tasbihPhrases">
+          <button class="phrase-chip active" data-phrase="سبحان الله وبحمده">سبحان الله وبحمده</button>
+          <button class="phrase-chip" data-phrase="أستغفر الله العظيم وأتوب إليه">أستغفر الله العظيم</button>
+          <button class="phrase-chip" data-phrase="لا إله إلا الله وحده لا شريك له">لا إله إلا الله</button>
+          <button class="phrase-chip" data-phrase="اللهم صلِّ وسلم على نبينا محمد">الصلاة على النبي ﷺ</button>
+        </div>
+
+        <div id="activePhraseDisplay" style="font-family: 'Amiri', serif; font-size: 1.5rem; color: var(--gold-light);">
+          سبحان الله وبحمده
+        </div>
+        <div class="tasbih-counter" id="tasbihCount">0</div>
+
+        <div style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+          <button id="tasbihIncrement" class="btn btn-gold" style="padding: 0.85rem 2.5rem; font-size: 1.1rem;">سبّح الآن</button>
+          <button id="tasbihReset" class="btn btn-outline">تصفير العداد</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Videos Section -->
+    <section id="videos">
+      <div class="section-header">
+        <h3>۞ تلاوات قرآنية مرئية خاشعة ۞</h3>
+        <p>مختارات من التلاوات الهادئة للاستماع والتدبر</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/T_1x2k3K8oQ" title="سورة الكهف - مشاري العفاسي" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h4>سورة الكهف كاملة</h4>
+            <p class="surah-meta">تلاوة خاشعة بصوت القارئ مشاري بن راشد العفاسي</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/ZYaZ6Odbx_Y" title="سورة يس - ماهر المعيقلي" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h4>سورة يس</h4>
+            <p class="surah-meta">تلاوة هادئة بصوت القارئ ماهر المعيقلي</p>
+          </div>
+        </div>
+
+        <div class="video-card">
+          <div class="video-frame">
+            <iframe src="https://www.youtube.com/embed/4E_A1_32p30" title="سورة الملك - محمود خليل الحصري" loading="lazy" allowfullscreen></iframe>
+          </div>
+          <div class="video-info">
+            <h4>سورة الملك (المنجية)</h4>
+            <p class="surah-meta">بصوت فضيلة الشيخ محمود خليل الحصري رحمه الله</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Sadaqah Jariyah Section -->
+    <section id="sadaqah">
+      <div class="section-header">
+        <h3>۞ أبواب الصدقة الجارية وأعمال الخير ۞</h3>
+        <p>أفكار لأعمال صالحة يمكنك القيام بها وإهداء ثوابها للمرحوم بإذن الله</p>
+      </div>
+
+      <div class="cards-grid">
+        <div class="card">
+          <label class="sadaqah-item">
+            <input type="checkbox" class="sadaqah-check" />
+            <div>
+              <h4 style="color: var(--gold-primary); margin-bottom: 0.35rem;">سقيا الماء</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                قال رسول الله ﷺ: «أفضل الصدقة سقي الماء». يمكنك وضع عبوات مياه في المسجد أو المساهمة في وصلة مياه بنية الصدقة عن روحه.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <div class="card">
+          <label class="sadaqah-item">
+            <input type="checkbox" class="sadaqah-check" />
+            <div>
+              <h4 style="color: var(--gold-primary); margin-bottom: 0.35rem;">وضع مصحف في مسجد</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                شراء مصحف ووضعه في مسجد أو دار تحفيظ قرآن ليجري لك وله أجر كل حرف يُقرأ منه بإذن الله.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <div class="card">
+          <label class="sadaqah-item">
+            <input type="checkbox" class="sadaqah-check" />
+            <div>
+              <h4 style="color: var(--gold-primary); margin-bottom: 0.35rem;">إطعام الطعام</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                إخراج وجبة أو مساعدة أسرة متعففة بنية الصدقة عن روح المرحوم محمد بدوي مجيد.
+              </p>
+            </div>
+          </label>
+        </div>
+
+        <div class="card">
+          <label class="sadaqah-item">
+            <input type="checkbox" class="sadaqah-check" />
+            <div>
+              <h4 style="color: var(--gold-primary); margin-bottom: 0.35rem;">نشر هذا الموقع</h4>
+              <p style="color: var(--text-muted); font-size: 0.92rem;">
+                مشاركة رابط موقع «رحمة ونور» مع الأهل والأصدقاء ليكون باباً مستمراً لقراءة القرآن والدعاء له.
+              </p>
+            </div>
+          </label>
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <footer>
+    <p>موقع <strong>رحمة ونور</strong> — صدقة جارية عن روح المرحوم <strong>محمد بدوي مجيد</strong> رحمه الله وأسكنه فسيح جناته</p>
+    <p style="font-size: 0.82rem; margin-top: 0.4rem;">نسألكم الفاتحة والدعاء له بالرحمة والمغفرة</p>
+  </footer>
+
+  <!-- Sticky Continuous Audio Player -->
+  <div class="sticky-player">
+    <div class="player-inner">
+      <div class="player-track-info">
+        <span class="player-surah-title" id="playerSurahTitle">سورة الفاتحة</span>
+        <span class="player-ayah-status" id="playerAyahStatus">جاهز للتشغيل المتسلسل (آية بآية)</span>
+      </div>
+
+      <div class="player-buttons">
+        <button class="ctrl-btn" id="prevAyahBtn" title="الآية السابقة">⏮</button>
+        <button class="ctrl-btn play-main" id="playPauseBtn" title="تشغيل / إيقاف مؤقت">▶</button>
+        <button class="ctrl-btn" id="nextAyahBtn" title="الآية التالية">⏭</button>
+      </div>
+
+      <div class="player-progress-wrap">
+        <span id="ayahCounterBadge" style="font-size: 0.85rem; color: var(--gold-light); min-width: 75px; text-align: center;">
+          آية 1 / 7
+        </span>
+        <div class="progress-bar" id="surahProgressBar">
+          <div class="progress-fill" id="surahProgressFill"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <audio id="quranAudio" preload="auto"></audio>
+
+  <script src="app.js"></script>
+</body>
+</html>
